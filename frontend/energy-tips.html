@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Saving Tips - AI Wardrobe Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .energy-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .weather-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+        }
+
+        .search-box button {
+            padding: 0.75rem 1.25rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-box button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .weather-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .weather-main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .city-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .weather-icon-temp {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .weather-icon-temp i {
+            font-size: 3rem;
+            color: var(--primary-color);
+        }
+
+        .temperature {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .weather-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            text-transform: capitalize;
+        }
+
+        .weather-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .detail {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .detail i {
+            width: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .energy-tips {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .energy-tips h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .energy-tips h2 i {
+            color: var(--success-color);
+        }
+
+        .tip-card {
+            display: flex;
+            gap: 1rem;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            transition: transform 0.2s;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .tip-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .tip-icon i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .tip-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .tip-content p {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            height: 200px;
+            font-size: 1.2rem;
+            color: var(--text-color);
+        }
+
+        .error {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            gap: 1rem;
+            color: var(--danger-color);
+        }
+
+        .error i {
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar to match other pages -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-tshirt"></i> AI Wardrobe</div>
+        <div class="nav-links">
+            <a href="index.html">Weather & Outfits</a>
+            <a href="outfit-analyzer.html">Outfit Analyzer</a>
+            <a href="outfit-organizer.html">Outfit Organizer</a>
+            <a href="bot.html">Style Assistant</a>
+            <a href="energy-tips.html" class="active">Energy Tips</a>
+            <a href="sustainable-planner.html">Sustainable Planner</a>
+            <a href="seasonal-quiz.html">Seasonal Quiz</a>
+            <!-- <a href="team.html">Our Team</a> -->
+        </div>
+        <div class="theme-toggle" style="cursor: pointer;" class="themeToggle">
+            <i class="fas fa-moon"></i>
+        </div>
+    </nav>
+
+    <main>
+        <div class="energy-container">
+            <div class="weather-card">
+                <div class="search-box">
+                    <input type="text" id="cityInput" placeholder="Enter city name...">
+                    <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+                </div>
+                <div class="current-weather">
+                    <!-- Weather data will be inserted here -->
+                    <div class="initial-message">
+                        <p>Enter a city name to get weather data and energy saving tips</p>
+                    </div>
+                </div>
+            </div>
+            <div class="energy-tips">
+                <!-- Energy tips will be inserted here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/energy-tips.js"></script>
+</body>
+</html>

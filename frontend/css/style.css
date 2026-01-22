@@ -1,0 +1,916 @@
+:root {
+    --primary-color: #2196f3;
+    --secondary-color: #64b5f6;
+    --background-color: #f5f5f5;
+    --text-color: #333;
+    --card-background: rgba(255, 255, 255, 0.9);
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --navbar-bg: white;
+    --input-bg: white;
+    --input-text: #333;
+    --border-color: #ddd;
+}
+
+[data-theme="dark"] {
+    --background-color: #121212;
+    --text-color: #fff;
+    --card-background: rgba(33, 33, 33, 0.9);
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --navbar-bg: #1e1e1e;
+    --input-bg: #2d2d2d;
+    --input-text: #fff;
+    --border-color: #444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1rem;
+    background: var(--navbar-bg, var(--card-background));
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin-left: 2rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.weather-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.search-box {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.search-box button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.search-box button#resetBtn {
+    background: var(--secondary-color);
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.search-box button#resetBtn:hover {
+    background: #1976d2;
+}
+
+.weather-info {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.current-weather {
+    background: linear-gradient(145deg, var(--card-background), rgba(255, 255, 255, 0.1));
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.temperature {
+    font-size: 4rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #4a90e2, #63cdda);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 1rem 0;
+}
+
+.city-name {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.weather-desc {
+    font-size: 1.5rem;
+    text-transform: capitalize;
+    margin-bottom: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.weather-icon i {
+    font-size: 4rem;
+    margin: 1rem 0;
+    animation: float 3s ease-in-out infinite;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.2rem;
+    padding: 1rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.detail:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.detail i {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.detail:hover i {
+    transform: scale(1.2);
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* Weather icon colors */
+.weather-icon i.fa-sun { color: #ffd700; }
+.weather-icon i.fa-cloud { color: #8c9eff; }
+.weather-icon i.fa-cloud-rain { color: #4fc3f7; }
+.weather-icon i.fa-snowflake { color: #e1f5fe; }
+.weather-icon i.fa-bolt { color: #ffd93d; }
+.weather-icon i.fa-smog { color: #b0bec5; }
+
+@media (max-width: 768px) {
+    .temperature {
+        font-size: 3rem;
+    }
+    
+    .city-name {
+        font-size: 2rem;
+    }
+    
+    .weather-desc {
+        font-size: 1.2rem;
+    }
+    
+    .detail {
+        font-size: 1rem;
+    }
+}
+
+.outfit-recommendation {
+    background: linear-gradient(145deg, var(--card-background), rgba(255, 255, 255, 0.1));
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.outfit-recommendation:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.outfit-recommendation h2 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.outfit-recommendation h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 3px;
+}
+
+.outfit-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+.outfit-section p {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.outfit-section p:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-3px) scale(1.02);
+    border-color: var(--primary-color);
+}
+
+.outfit-section i {
+    font-size: 1.8rem;
+    width: auto;
+    height: auto;
+    transition: all 0.3s ease;
+}
+
+/* Custom colors for each category */
+.outfit-section p:nth-child(1) i { color: #4a90e2; } /* Clothing */
+.outfit-section p:nth-child(2) i { color: #ff6b6b; } /* Colors */
+.outfit-section p:nth-child(3) i { color: #ffd93d; } /* Accessories */
+.outfit-section p:nth-child(4) i { color: #66bb6a; } /* Footwear */
+
+.outfit-section strong {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-right: 1rem;
+}
+
+@media (max-width: 768px) {
+    .outfit-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .outfit-section p {
+        padding: 1.2rem;
+    }
+    
+    .outfit-recommendation h2 {
+        font-size: 1.6rem;
+    }
+}
+
+.forecast-container {
+    background: var(--card-background);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+@media (max-width: 768px) {
+    .weather-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.detail i {
+    color: var(--primary-color);
+    width: 20px;
+}
+
+@media (max-width: 768px) {
+    .weather-details {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+}
+
+.forecast-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.forecast-card:hover {
+    transform: translateY(-5px);
+}
+
+.forecast-card i {
+    font-size: 2.5rem;
+    margin: 1rem 0;
+    transition: transform 0.3s ease;
+}
+
+.forecast-card:hover i {
+    transform: scale(1.1);
+}
+
+.forecast-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.forecast-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.forecast-detail i {
+    font-size: 1rem;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .forecast-details {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: #f44336;
+    padding: 2rem;
+}
+
+.error i {
+    font-size: 3rem;
+}
+
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+}
+
+.loading::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--primary-color);
+    border-top: 3px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Chat styling */
+.chat-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    background: var(--card-background);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.chat-messages {
+    height: 400px;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.message {
+    max-width: 80%;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.user-message {
+    align-self: flex-end;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.bot-message {
+    align-self: flex-start;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+}
+
+.chat-input {
+    display: flex;
+    padding: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    color: var(--input-text);
+}
+
+.chat-input button {
+    padding: 0.8rem 1.5rem;
+    margin-left: 0.5rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+}
+
+/* Typing indicator (loading circles) */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+/* Typing indicator styling */
+.typing-indicator span {
+    background-color: #90CAF9 !important; /* Light blue color */
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: bounce 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% { 
+        transform: scale(0);
+    } 
+    40% { 
+        transform: scale(1.0);
+    }
+}
+
+/* Add improved styling for outfit analysis content */
+.bot-message p {
+    margin-bottom: 12px;
+}
+
+.bot-message ul, .bot-message ol {
+    margin-left: 20px;
+    margin-bottom: 15px;
+    list-style-position: outside;
+}
+
+.bot-message ul {
+    list-style-type: disc;
+}
+
+.bot-message ol {
+    list-style-type: decimal;
+}
+
+.bot-message li {
+    margin-bottom: 8px;
+    display: list-item;
+    padding-left: 5px;
+}
+
+.bot-message h3, .bot-message h4 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.bot-message strong, .bot-message b {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Additional styling for analyzer messages */
+.analysis-section {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+}
+
+.analysis-section:not(:last-child) {
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+/* Force bullet points to display correctly */
+.bot-message ul {
+    list-style-type: disc !important;
+    padding-left: 25px !important;
+    margin-bottom: 15px !important;
+}
+
+.bot-message li {
+    display: list-item !important;
+    margin-bottom: 8px !important;
+    padding-left: 5px !important;
+    list-style: disc outside !important;
+}
+
+/* Make sure the bullet points are visible */
+.bot-message li::before {
+    content: "• ";
+    color: var(--primary-color);
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+/* Ensure proper spacing in messages */
+.bot-message {
+    line-height: 1.6 !important;
+}
+
+/* Make key terms stand out */
+.bot-message strong {
+    color: var(--primary-color) !important;
+    font-weight: 600 !important;
+}
+
+.analyzer-container .bot-message h3 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+/* Fix for bullet points not showing */
+.analyzer-container .bot-message ul li {
+    list-style: disc outside !important;
+}
+
+/* Add spacing between sections */
+.analyzer-container .bot-message > div {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+/* Make links stand out */
+.analyzer-container .bot-message a {
+    color: #2196f3;
+    text-decoration: underline;
+}
+
+/* Style for emphasized text */
+.bot-message em, .bot-message i {
+    font-style: italic;
+}
+
+/* Outfit analyzer styling */
+.analyzer-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.upload-box {
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    padding: 3rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-box:hover {
+    border-color: var(--primary-color);
+}
+
+.preview-box {
+    text-align: center;
+    margin: 2rem auto;
+}
+
+.preview-box img {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.action-buttons button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Weather box styling */
+.weather-boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.weather-box {
+    background: var(--card-background);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    min-height: 300px;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+.weather-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.weather-box-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.weather-box-header i {
+    font-size: 2rem;
+}
+
+.weather-box-header h2 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+/* Weather icon colors */
+#sunny-box .weather-box-header i { color: #ffd700; }
+#rainy-box .weather-box-header i { color: #4fc3f7; }
+#cold-box .weather-box-header i { color: #90caf9; }
+#windy-box .weather-box-header i { color: #b0bec5; }
+
+.outfit-list {
+    list-style: none;
+    padding: 0;
+}
+
+.outfit-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    margin-bottom: 0.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.outfit-list li:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(5px);
+}
+
+.outfit-list li button {
+    background: none;
+    border: none;
+    color: #f44336;
+    cursor: pointer;
+    font-size: 1.2rem;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.outfit-list li button:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* Theme toggle button styling */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-left: 15px;
+}
+
+.theme-toggle:hover {
+    background-color: var(--card-bg-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.theme-toggle i {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+html[data-theme="dark"] .theme-toggle i.fa-sun {
+    color: #FFC107;
+}
+
+html[data-theme="light"] .theme-toggle i.fa-moon {
+    color: #2196f3;
+}
+
+html[data-theme="dark"] .theme-toggle {
+    background-color: #2d3748;
+}
+
+/* Add these at the top of your style.css */
+html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+body {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Add this for page transitions */
+/* Add these to your existing page-transition styles */
+.page-transition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--primary-color);
+    z-index: 9999;
+    transform: translateX(0);
+}
+
+.page-transition.slide-out {
+    transform: translateX(0);
+    animation: slideOut 0.5s ease forwards;
+}
+
+.page-transition.slide-in {
+    transform: translateX(-100%);
+    animation: slideIn 0.5s ease forwards;
+}
+
+@keyframes slideOut {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+/* Make sure body has overflow hidden during transitions */
+body.transition-active {
+    overflow: hidden;
+}
+
+.loading-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.loading-indicator.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.loading-circle {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: var(--primary-color);
+    animation: spin 1s linear infinite;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+button:active, a:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+}
